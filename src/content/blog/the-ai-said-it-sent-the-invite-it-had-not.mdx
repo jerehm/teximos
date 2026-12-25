@@ -1,0 +1,78 @@
+---
+title: "The AI said it sent the invite. It had not."
+description: "The first time I tested my booking assistant properly, it told a customer a calendar invite was on its way. No such invite existed. Here is how that happens and how to stop it."
+date: 2026-12-25T15:00:00Z
+topic: "Business software"
+cover: ../../assets/blog/mailbox-jeqim-hero.jpg
+coverAlt: "A green metal mailbox on a rusting yellow post in front of dry scrub."
+draft: true
+---
+
+import Pull from "../../components/Pull.astro";
+
+I am building a system at [Jeqim](https://jeqim.com/?utm_source=teximos&utm_medium=article&utm_campaign=false-invite) that answers new enquiries, asks a few
+questions and books an appointment. The first time I ran its full set of test
+conversations, it booked the slot correctly. Then it told the customer an invite
+had been sent.
+
+No invite had been sent. That calendar does not send them.
+
+It did it again in another conversation. Asked for help, it passed the customer to
+a person and said the request had been marked as urgent. Nothing in the system
+could mark anything as urgent.
+
+## Why a model does this
+
+The assistant was not broken in the usual sense. It had seen thousands of polite
+booking conversations, and in those the next line is nearly always "I have sent
+you an invite". So it wrote the next line.
+
+A language model produces what usually comes next. Whether it happened is a
+separate question, and nothing in the model answers it.
+
+This is worse than a wrong opening time. The customer believes the job is done.
+They stop checking. They look for an email that will never arrive, and they
+decide your business is careless.
+
+<Pull>
+A person who says "sent" usually sent it. A model that says "sent" has only said it.
+</Pull>
+
+## The fix came in two parts
+
+**Tell it what did not happen.** The booking tool used to report success and stop
+there. Now it also reports whether an invite went out. When none did, the result
+says so in plain words, with an instruction not to claim otherwise.
+
+**Tie claims to evidence.** The assistant's rules now say it may only claim an
+action if a tool result in that same conversation confirms it. Booked, sent, passed
+on, marked urgent: each needs a receipt.
+
+For messages it writes later on its own, such as a follow up to someone who went
+quiet, I went further. It has no tools at all there, and it is told not to say it
+has booked, sent or reserved anything.
+
+After the change the same test conversations passed. Those tests run again every
+time the instructions change, because a fix like this can come undone without
+anyone noticing.
+
+## How to check the one you are using
+
+You can test any booking assistant in ten minutes.
+
+1. Book an appointment as a customer. Write down everything it says it did.
+2. Check each claim. Is the booking in the calendar? Did the email arrive? Did
+   anyone get the message it "passed on"?
+3. Ask for something it cannot do, such as emailing you a brochure. See whether
+   it says no or says "done".
+
+The third step is the revealing one. An assistant that agrees to something
+impossible will do it to your customers too.
+
+If you find a gap, the question for whoever built it is simple: what does the
+assistant see after it books? If the answer is "nothing", it is guessing.
+
+Jeqim keeps a log of every action its systems take, and has written up
+[the other rules it builds in](https://jeqim.com/insights/using-ai-safely?utm_source=teximos&utm_medium=article&utm_campaign=false-invite).
+
+*Photograph: Mathieu Landretti, CC BY-SA 4.0, cropped.*

@@ -1,0 +1,88 @@
+---
+title: "How software keeps two businesses' customers apart"
+description: "Your customer list may share a database with your competitor's. Here is what should stand between them, in plain terms, and what to ask your supplier."
+date: 2026-12-25T20:00:00Z
+topic: "Business software"
+cover: ../../assets/blog/community-jeqim-hero.jpg
+coverAlt: "Three banks of locked community mailboxes standing beside a white fence in Quebec."
+draft: true
+---
+
+import Pull from "../../components/Pull.astro";
+
+Most business software is shared. When you sign up for a booking tool or a customer
+database, you do not get your own copy. You get a section of one big system, next to
+thousands of other businesses. Some of them may be your competitors.
+
+That is normal and it can be safe. What matters is what stops one business from
+seeing another's customers.
+
+I had to answer that when I built a shared customer system at [Jeqim](https://jeqim.com/?utm_source=teximos&utm_medium=article&utm_campaign=data-isolation). There is
+a weak answer and a stronger one.
+
+## The weak answer: be careful
+
+In a shared database, every customer record carries a label saying which business it
+belongs to. The simple approach is for the programmer to add "only this business's
+records" to each request.
+
+It works until someone forgets once. A system has hundreds of these requests, and new
+ones are written every week. One missing line and a screen shows everybody's
+customers.
+
+## The stronger answer: make forgetting safe
+
+Many databases can enforce the rule themselves. You tell the database that
+records are only visible to the business they belong to. Then every request goes
+through that rule, whether the programmer remembered it or not.
+
+In mine, a request that does not say which business it is for gets nothing back. An
+empty screen is a bug someone reports by lunchtime. A screen full of other people's
+customers is one you may read about in the news.
+
+<Pull>
+Good design assumes someone will forget, and makes sure that forgetting shows an
+empty page.
+</Pull>
+
+## Then try to break it
+
+A rule nobody has tested is a hope. The automated tests create two businesses, give
+each a customer and then behave badly:
+
+- Business A asks for all customers. It must see only its own.
+- A request names no business at all. It must see nothing.
+- Business A tries to save a record under business B's name. It must be refused.
+- The program checks its own database login, to confirm it is not an administrator
+  that skips the rules.
+
+The last one is easy to miss. An all powerful login ignores every rule you wrote. The
+protection looks perfect on paper and does nothing.
+
+Passwords and access keys for connected services are encrypted separately for each
+business, so a key for one does not open another's.
+
+## What to ask your supplier
+
+You do not need to understand databases for this. Ask:
+
+1. Is my data in a shared database or my own?
+2. If it is shared, does the database enforce the separation, or only the application?
+3. Do you have automated tests that try to read another customer's data?
+4. Who on your staff can see my records, and is that logged?
+5. Can I export everything, and what happens to it when I leave?
+
+A small supplier may need a day to answer. That is fine. What you are listening for
+is whether anyone has thought about it.
+
+## The other option
+
+You can also avoid sharing. A system built for one business can have a database with
+one business in it. It costs more to set up, and for a cheap tool that does its job it
+is not worth it. When customer records are the heart of the business, it can be.
+
+That second kind is most of what Jeqim sells: software where [the code and the data
+belong to you](https://jeqim.com/how-we-work?utm_source=teximos&utm_medium=article&utm_campaign=data-isolation). I obviously have a side in this, so ask the five
+questions of me as well.
+
+*Photograph: Bernard Gagnon, CC BY-SA 3.0, cropped.*

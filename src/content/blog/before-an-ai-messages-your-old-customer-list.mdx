@@ -1,0 +1,83 @@
+---
+title: "Before an AI messages your old customer list"
+description: "Every business has a spreadsheet of past customers, and software that can message all of them by lunchtime. The useful question is who should not be on the list."
+date: 2026-12-25T19:00:00Z
+topic: "Business software"
+cover: ../../assets/blog/cards-jeqim-hero.jpg
+coverAlt: "A hand looking through cards in the open drawer of a large wooden filing cabinet."
+draft: true
+---
+
+import Pull from "../../components/Pull.astro";
+
+There is probably a spreadsheet on your computer with a few hundred names in it. Past
+customers, old enquiries, people from an event nobody remembers. It is the first
+place anyone looks when business is slow.
+
+An AI can now write to all of them, hold the conversations and book the ones who say
+yes. That is useful. It also makes it very easy to annoy several hundred people at
+once.
+
+I built this feature at [Jeqim](https://jeqim.com/services?utm_source=teximos&utm_medium=article&utm_campaign=old-customer-list). Here is what I decided it had to refuse.
+
+## No reason, no message
+
+Each row in the import needs two things besides a name. The first is a basis:
+this person is an existing customer, or they clearly opted in. The second is
+evidence, such as a job date or the form they filled in.
+
+A row missing either one is rejected, and the report says which line and why. There
+is no "import anyway" button.
+
+People ask whether that throws away good contacts. It does. If you cannot say how
+someone ended up on your list, they cannot either, and that is the person who
+reports you as spam.
+
+## Stop means stop, including next year
+
+If someone has opted out, importing the list again does not bring them back. This
+sounds obvious. It is also one of the easiest things to get wrong, because the
+person importing the spreadsheet in March has no idea who said stop in October. The
+system has to remember on their behalf.
+
+Every opening message says how to stop. That line is added by code after the message
+is written, so nobody can edit it out by accident.
+
+<Pull>
+A spreadsheet does not remember who asked you to leave them alone.
+</Pull>
+
+## The check happens twice
+
+Consent is checked when the list comes in and again when each message goes out. In
+between, someone may have opted out or the campaign may have been paused. The
+second check is the one that protects you.
+
+There is also a limit on messages per day and a limit on total spend. Both exist so
+that a mistake stays small. If the wording is wrong, better to find out from twenty
+people than from six hundred.
+
+## It says what it is
+
+The first message a person gets includes a line saying it comes from an AI
+assistant. When they reply, the assistant knows your business wrote first. It is told
+not to pretend otherwise and to thank them and stop if they are not interested.
+
+## Clean your list first
+
+You can do this with no software at all:
+
+1. Add a column for how you know each person. Fill it in honestly.
+2. Delete the rows where you cannot.
+3. Add a column for anyone who has asked not to be contacted, and never delete it.
+4. Write to twenty people. Read every reply before you write to more.
+
+The rules on marketing messages differ by country, by state and by channel, and text
+messages tend to be stricter than email. This is how I built a tool, so please do
+not read it as legal advice. Have someone qualified look at your wording and your
+list.
+
+Jeqim only builds these campaigns for contacts who agreed to hear from the business.
+More on that is in [the rules it builds in](https://jeqim.com/insights/using-ai-safely?utm_source=teximos&utm_medium=article&utm_campaign=old-customer-list).
+
+*Photograph: Watty62, CC BY-SA 4.0, cropped.*

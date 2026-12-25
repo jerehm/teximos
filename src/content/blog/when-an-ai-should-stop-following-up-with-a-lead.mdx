@@ -1,0 +1,81 @@
+---
+title: "When an AI should stop following up with a lead"
+description: "Writing the follow up message was the easy part. Most of the work went into the list of reasons not to send it."
+date: 2026-12-25T18:00:00Z
+topic: "Business software"
+cover: ../../assets/blog/nypost-jeqim-hero.jpg
+coverAlt: "Postal workers sorting mail in a New York post office, with a cart full of mail sacks in front."
+draft: true
+---
+
+import Pull from "../../components/Pull.astro";
+
+Someone asks about your service. You reply. They go quiet. Most businesses mean to
+follow up and then get busy, which is why it is one of the first jobs people hand to
+an AI.
+
+I built this into the customer system I am working on at [Jeqim](https://jeqim.com/services?utm_source=teximos&utm_medium=article&utm_campaign=follow-up-stop). I
+expected to spend my time on the wording. I spent it on when to keep quiet.
+
+## The schedule is simple
+
+The default is three messages: one day after the last reply, three days after and
+seven days after. A business can change the timing. It cannot go past three,
+because the limit is fixed in the code and no setting raises it.
+
+Each message has a different job. The first is a light check in. The second offers
+something useful they have not been told yet, with no repeated question. The third
+says you will leave it there and they can reply whenever they like.
+
+That last one is my favourite. It is the only follow up I actually enjoy
+receiving.
+
+## The list of reasons not to send
+
+Before each message the system checks the situation again. It stops if any of these
+is true:
+
+- The person replied.
+- They asked not to be contacted.
+- They already booked, or the deal was closed either way.
+- Someone on your team wrote to them.
+- The conversation was handed to a person.
+- Staff pressed Stop.
+- There is no way to reach them, such as a website chat with no email address.
+
+The timing of the check is what matters. A lot can happen in three days. If the
+system decided on Monday and sent on Thursday without looking, it would nudge a
+customer who came in on Wednesday.
+
+<Pull>
+Nothing says "nobody here is paying attention" like a reminder to book the
+appointment you had yesterday.
+</Pull>
+
+## Night does not count
+
+A message that falls due late at night waits until morning in the customer's own
+time zone. It is held back before it is written, so the text is not half a day old
+when it goes out.
+
+## No invented pressure
+
+The instructions for these messages forbid made up discounts, deadlines and
+scarcity. "Only two spots left" is easy to write and, when it is false, it is a lie
+told in your name. Follow ups also go through the same price check as every other
+reply, so one that quotes a number you never published is thrown away.
+
+## If you do this by hand
+
+You do not need software for the idea. Write three short messages now, for one, three
+and seven days. Before sending any of them, look at the customer's record and ask
+whether something has changed. After the third, stop.
+
+If you are buying a tool instead, ask the seller to show you its list of stop
+conditions. Then ask when it checks them. "At every send" is the answer you want.
+
+The system is still in development and I have tested the rules more than I have
+watched them in the wild. If slow or forgotten replies are costing you work, Jeqim's
+[free audit](https://jeqim.com/audit?utm_source=teximos&utm_medium=article&utm_campaign=follow-up-stop) measures how long yours take.
+
+*Photograph: Bain News Service, Library of Congress, public domain.*

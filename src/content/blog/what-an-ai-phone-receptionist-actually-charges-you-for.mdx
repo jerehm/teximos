@@ -1,0 +1,82 @@
+---
+title: "What an AI phone receptionist actually charges you for"
+description: "Behind one monthly price sit five separate meters. Knowing which ones run by the minute tells you what to ask before you sign."
+date: 2026-12-25T13:00:00Z
+topic: "Business software"
+cover: ../../assets/blog/payphone-jeqim-hero.jpg
+coverAlt: "Close up of the coin slot on a Japanese payphone, with symbols for 10 and 100 yen coins."
+draft: true
+---
+
+import Pull from "../../components/Pull.astro";
+
+An AI phone receptionist is usually sold as one monthly number. Underneath it are
+several services from several companies, and most of them run on a meter. I have
+been building one at [Jeqim](https://jeqim.com/services?utm_source=teximos&utm_medium=article&utm_campaign=receptionist-cost), so I have had to read all of those price
+pages. Here is what sits under the hood.
+
+## The five meters
+
+**The phone line.** A number is rented by the month. Each call that arrives on it
+is also charged by the minute.
+
+**Hearing.** Speech to text turns the caller's voice into words. It runs for the
+whole call, including the silences, and is charged by the minute.
+
+**Thinking.** A language model reads the conversation and decides what to say. It
+is charged by the amount of text going in and out. In my own estimates this is
+the smallest of the voice costs, which surprises people who assume the AI is the
+expensive part.
+
+**Speaking.** Text to speech turns the reply into a voice. It is charged by the
+character, so a chatty agent costs more than a brief one. In my estimates this is
+the largest of the three.
+
+**The connection.** Something has to carry live audio between all of these fast
+enough to feel like a conversation. That is charged by the minute, by the month
+or both.
+
+<Pull>
+The voice usually costs more than the thinking. A receptionist that rambles is
+more expensive as well as more annoying.
+</Pull>
+
+## The part that is not on a meter
+
+Somebody has to write down your hours, your services and the questions the agent
+must never answer. Somebody has to test it by calling at closing time and asking
+something odd. Somebody has to fix it when your holiday hours change.
+
+That work is most of what you are paying for, and it is the part that decides
+whether the thing is any good. A low monthly price often means you are the one
+doing it.
+
+## Free plans stop, they do not slow down
+
+One detail caught my eye while comparing providers. On some free plans the monthly
+allowance is a hard cap. When it runs out, new requests fail. For a test that is
+fine. For a phone line it means callers reach nothing, probably in your busiest
+week.
+
+## What to ask before you sign
+
+- How many minutes are included, and what does each one after that cost?
+- What happens to a call when the allowance runs out?
+- Who updates the hours and services, and how long does it take?
+- Is setup a separate fee, and what does it cover?
+- If I leave, do I keep my number, my call records and the setup?
+- Can I hear it handle my own awkward questions first?
+
+A seller who knows their product can answer all six in one conversation.
+
+## When it is not worth it
+
+If you miss two calls a week, you do not need this. Voicemail and a quick call
+back will do. It starts to make sense when calls are missed often, each one could
+be a real customer and the questions are mostly the same.
+
+Count your missed calls for two weeks before you talk to anyone. If you want a
+second opinion on the number, Jeqim's [free audit](https://jeqim.com/audit?utm_source=teximos&utm_medium=article&utm_campaign=receptionist-cost) looks at missed calls
+and what you already pay for, and says so when the answer is to leave it alone.
+
+*Photograph: Syced, CC0, via Wikimedia Commons.*

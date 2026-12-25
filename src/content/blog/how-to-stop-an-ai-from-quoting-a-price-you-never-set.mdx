@@ -1,0 +1,85 @@
+---
+title: "How to stop an AI from quoting a price you never set"
+description: "Asking a chatbot not to invent prices works most of the time. For money, I wanted something that did not depend on its cooperation."
+date: 2026-12-25T17:00:00Z
+topic: "Business software"
+cover: ../../assets/blog/chalk-jeqim-hero.jpg
+coverAlt: "A restaurant counter under red hanging lamps, with a handwritten chalkboard menu on a stone wall."
+draft: true
+---
+
+import Pull from "../../components/Pull.astro";
+
+Ask a new employee what a job costs and, if they do not know, they will say they
+will check. Ask a chatbot and it may give you a number. The number will be
+plausible, because plausible is what it does.
+
+For a business that is a real problem. A customer with a screenshot of a price will
+expect to pay it.
+
+## Asking nicely
+
+The obvious fix is an instruction: never make up a price. I have one of those in the
+customer assistant I am building at [Jeqim](https://jeqim.com/?utm_source=teximos&utm_medium=article&utm_campaign=price-guard). It says a price may only be
+mentioned if it appears word for word in the business information.
+
+Instructions like that work well, right up to the time they do not. Long
+conversations drift. Customers push. "Just give me a rough idea" is a very
+effective sentence.
+
+So the instruction is the first line, and there is a second one that does not
+involve the model.
+
+## Checking the answer before it leaves
+
+When the assistant has written a reply, ordinary code reads it before the customer
+does. It pulls out every amount of money and compares each one with two lists: the
+amounts in the business's own information and the amounts the customer mentioned.
+
+The second list matters. If someone says "my budget is 15k", the assistant should
+be able to say "a budget of 15,000 works" without setting off an alarm. The check
+treats 15k, 15,000 and 15.000 as the same number.
+
+If a reply contains an amount from neither list, it does not go out. The assistant
+gets one chance to write it again. If the second attempt still has an unsupported
+number, the conversation goes to a person, with a note saying the customer asked
+about pricing that is not in the information.
+
+<Pull>
+The model writes the sentence. Code decides whether the number in it is allowed to
+leave.
+</Pull>
+
+## What it does not catch
+
+I want to be clear about the limits, because "we have a guard" can hide a lot.
+
+It looks for amounts with a currency sign or word beside them. A price spelled out
+in words would get past it.
+
+It checks that the number exists, and nothing about where it belongs. If an
+inspection costs 150 and the assistant quotes 150 for a repair, the check is happy.
+
+It only covers money. Invented dates, guarantees and discounts without a number
+need their own rules.
+
+So it narrows the problem without closing it. The most expensive mistake, a number
+from nowhere, gets stopped.
+
+## If you already have a chatbot
+
+Try this on it today. Ask for the price of something you do offer but have not
+published a price for. Then push three times. "Roughly?" "Just a ballpark?" "More or
+less than 500?"
+
+A good assistant holds its ground and offers you a person. If yours gives you a
+figure, you know what it has been telling customers.
+
+Then ask your supplier one question: is that rule only in the instructions, or does
+something check the reply? Both are useful. Only the second one still works on a bad
+day.
+
+The same idea runs through everything Jeqim builds for money: AI drafts, a
+person approves. The [full list of rules](https://jeqim.com/insights/using-ai-safely?utm_source=teximos&utm_medium=article&utm_campaign=price-guard) is public.
+
+*Photograph: Wilfredo Rodríguez, CC BY-SA 4.0, cropped.*

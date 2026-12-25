@@ -1,0 +1,81 @@
+---
+title: "What an AI can and cannot read on your website"
+description: "I built a crawler that reads a business website so an assistant can answer from it. Writing it taught me what trips a machine up, and most of it is easy to fix."
+date: 2026-12-25T16:00:00Z
+topic: "Business software"
+cover: ../../assets/blog/cafemenu-jeqim-hero.jpg
+coverAlt: "A handwritten chalkboard menu outside a cafe, with two people out of focus in the street behind it."
+draft: true
+---
+
+import Pull from "../../components/Pull.astro";
+
+More people now ask an assistant about a business than used to. "Are they open on
+Sunday?" "Do they take groups?" The assistant answers from whatever it managed to
+read on the website, and that may be less than you think.
+
+I know because I built one of these readers. It is part of a demo at
+[Jeqim](https://jeqim.com/work?utm_source=teximos&utm_medium=article&utm_campaign=website-readable): give it a website address, and it builds an assistant that answers
+only from those pages. I tested it on a website for a restaurant I made up. Other
+crawlers will differ in the details, but the same problems come up for all of them.
+
+## What it could not read
+
+**A menu that is a picture.** If your menu is a photo or a scanned PDF, there is no
+text in it. My crawler opens the file, finds nothing and moves on. To the assistant
+your menu does not exist. Some newer tools can read images. I would not count on it.
+
+**Text that appears only after a click.** My crawler does not run the scripts on a
+page. If your hours load from a widget after the page opens, it sees an empty box.
+
+**Pages it was told to stay out of.** A small file called robots.txt tells crawlers
+where not to go. My test site blocked its events page. When I asked about live
+music on Fridays, the assistant said it did not know, which was the right answer.
+Plenty of sites block pages by accident and never find out.
+
+## What worked well
+
+**Plain headings with the answer below.** "Parking" as a heading and two sentences
+under it is close to perfect.
+
+**A PDF with real text.** If you can select the words with your cursor, a crawler
+can probably read them.
+
+**Business details in the page code.** There is a standard way to label your
+address, phone number and opening hours for machines, called structured data. Most
+website builders can add it. My crawler picks those facts out first.
+
+**An FAQ page.** It is a list of questions with answers. Nothing suits an
+assistant better.
+
+## A check you can do today
+
+1. Open your menu or price list. Try to select a line of text. If you cannot, it is
+   a picture. Put the same information on a page as text.
+2. Search your own site for your opening hours. If they appear in three places, make
+   sure all three agree. A machine has no idea which one is current.
+3. Visit your address with `/robots.txt` on the end. Look for `Disallow` lines and
+   ask your web person about any you do not recognise.
+4. Write down the ten questions customers ask most. Check that each has an answer
+   somewhere on the site, in words.
+
+<Pull>
+If a customer has to zoom in on a photo to find a price, a machine will not find
+it at all.
+</Pull>
+
+None of this is only for robots. It also helps search engines, screen readers and
+anyone standing outside your door with a weak signal.
+
+## Being a polite visitor
+
+If you ever hire someone to build a crawler, ask how it behaves. Mine says who it
+is, obeys robots.txt, waits at least a second between requests and stops at 30
+pages. If a site's rules cannot be loaded because of an error, it leaves. Reading
+someone's website is a favour they are doing you.
+
+Jeqim builds [websites and the assistants that answer from them](https://jeqim.com/services?utm_source=teximos&utm_medium=article&utm_campaign=website-readable). If the
+ten questions exercise turned up gaps, that list is a good thing to bring to a
+[free audit](https://jeqim.com/audit?utm_source=teximos&utm_medium=article&utm_campaign=website-readable).
+
+*Photograph: Peter Miranda, CC0, via Wikimedia Commons.*

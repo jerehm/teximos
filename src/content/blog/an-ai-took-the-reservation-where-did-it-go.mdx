@@ -1,0 +1,87 @@
+---
+title: "An AI took the reservation. Where did it go?"
+description: "A booking made by phone has to survive a mumbled date, a change of mind and a spreadsheet that will not load. These are the steps between 'table for three' and a name on the list."
+date: 2026-12-25T21:00:00Z
+topic: "Business software"
+cover: ../../assets/blog/files-jeqim-hero.jpg
+coverAlt: "An 1892 engraving of a records vault in Pittsburgh City Hall, its walls lined with numbered file drawers."
+draft: true
+---
+
+import Pull from "../../components/Pull.astro";
+
+"Can I get a table for three tomorrow at 6:30?"
+
+A person at the front desk hears that and does five things without noticing. They
+work out what date tomorrow is, check that you are open, look for space, ask for a
+name and write it down. Software has to be told about each one.
+
+I have been building a phone host for restaurants at [Jeqim](https://jeqim.com/work?utm_source=teximos&utm_medium=article&utm_campaign=reservation-record), tested on
+a restaurant that does not exist. This is what happens to a booking inside it.
+
+## Step one: turn words into a date
+
+"Tomorrow" depends on where the restaurant is. A server in another time zone may
+already be on the next day. So the host works from the restaurant's clock and never
+from its own.
+
+## Step two: ask the rules, not the model
+
+The language model does not decide whether 6:30 is possible. It passes the date, time
+and group size to a small piece of ordinary code that knows the opening hours. The
+code says yes, or says no with the closest times it can offer.
+
+Groups over eight are not booked at all. They become a message for the events team.
+
+## Step three: read it back
+
+This is the step I care most about. The host repeats the whole booking and waits.
+
+> So that's a table for 3 tomorrow at 6:30 p.m., under Kim Lee, phone 555-301-9911.
+> Shall I book it?
+
+Nothing is saved until the caller says yes. One of the tests gives every detail and
+then says no. The test passes only if the list of reservations is still empty.
+
+<Pull>
+Phone lines are bad and names are hard. Reading it back is the cheapest error check
+there is.
+</Pull>
+
+## Step four: write it down here first
+
+Most places want bookings to land somewhere familiar, such as a shared spreadsheet
+and an email. Both live on somebody else's servers, and those have bad days.
+
+So the host saves the booking to its own file first. Only then does it send a
+copy to the spreadsheet, in the background, so a slow connection does not leave the
+caller in silence. In the tests I point it at an address that does not work. The
+call carries on and the booking is still there.
+
+## What is missing
+
+Two things have to exist before this answers a real restaurant's phone.
+
+It knows when the restaurant is open. It does not know how many tables are free.
+For that it has to connect to the booking system the restaurant already uses.
+
+And if the copy to the spreadsheet fails, the booking is safe but nobody is told.
+A saved booking that no one sees is not much better than a lost one. It needs an
+alert.
+
+I also run these tests against a scripted stand in for the language model. The live
+version needs its own round.
+
+## Questions for any booking agent
+
+- Does it repeat the details before it saves them?
+- Does it check my real availability, or only my opening hours?
+- If my calendar is down, where does the booking go and who finds out?
+- Can I see a list of everything it booked, apart from my calendar?
+
+The third question tends to produce a pause. Wait for the answer.
+
+You can see how the restaurant host is meant to behave on [Jeqim's work
+page](https://jeqim.com/work?utm_source=teximos&utm_medium=article&utm_campaign=reservation-record). It is a demo, and the page says so.
+
+*Illustration: records vault, Pittsburgh City Hall, 1892, public domain.*
